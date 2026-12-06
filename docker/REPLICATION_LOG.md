@@ -79,7 +79,8 @@ Host load during run: `load average: 9.27, 9.24, 8.75` (16 cores, other replicat
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2025/repos/Ap01lo__IMM-MOT
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/Ap01lo__IMM-MOT.git
+cd Ap01lo__IMM-MOT
 bash docker/fetch_data.sh /path/imm_data        # 312 MB download + 4.2 GB stream (stop-able after the JSON tables)
 docker build --progress=plain -t osrr/ap01lo__imm-mot:demo .
 docker run --rm --name osrr_immmot -v /path/imm_data:/data:ro osrr/ap01lo__imm-mot:demo
