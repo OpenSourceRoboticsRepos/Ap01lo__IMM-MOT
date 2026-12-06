@@ -4,23 +4,23 @@ year: 2025
 repo: Ap01lo__IMM-MOT
 url: https://github.com/Ap01lo/IMM-MOT
 commit: 2494f0d
-paper: IMM-MOT: A Novel 3D Multi-object Tracking Framework with Interacting Multiple Model Filter
+paper: "IMM-MOT: A Novel 3D Multi-object Tracking Framework with Interacting Multiple Model Filter"
 languages: Python
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/fetch_data.sh, docker/prepare_mini.py, docker/run_demo.py
 base_image: python:3.7-slim-bullseye
-gpu_required: no
+gpu_required: "no"
 data: downloaded CenterPoint nuScenes val detections (312 MB, public Google Drive link from README) + nuScenes v1.0-mini metadata tables (33 MB, streamed out of the public v1.0-mini.tgz, no account)
 demo: IMM-MOT tracker (DBSE + IMM filter + Damping Window) on CenterPoint detections for the 2 nuScenes mini_val scenes, official nuScenes tracking eval, plus ablation baseline (no DBSE/IMM/DW)
 run_command: bash docker/fetch_data.sh /path/imm_data && docker build -t osrr/ap01lo__imm-mot:demo . && docker run --rm --name osrr_immmot -v /path/imm_data:/data:ro osrr/ap01lo__imm-mot:demo
 result: partial
-result_detail: nuScenes mini_val (2 scenes, 81 frames, 13073 CenterPoint boxes): IMM-MOT AMOTA 0.825 AMOTP 0.326 IDS 4; baseline AMOTA 0.830 IDS 7; RESULT: PASS (full val set not run: trainval metadata needs an account)
+result_detail: "nuScenes mini_val (2 scenes, 81 frames, 13073 CenterPoint boxes): IMM-MOT AMOTA 0.825 AMOTP 0.326 IDS 4; baseline AMOTA 0.830 IDS 7; RESULT: PASS (full val set not run: trainval metadata needs an account)"
 fixes: add missing filterpy dependency; lap 0.5.14 wheel for py3.7; stub nuscenes MapMask (only JSON tables fetched); build mini_val ordered detection file + first-token table without trainval metadata; eval with v1.0-mini/mini_val instead of hard-coded trainval/val
 image_size: 880 MB
 build_minutes: 2
 work_minutes: 30
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
